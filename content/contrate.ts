@@ -75,7 +75,8 @@ export type Talent = {
 
 // Vitrine de talentos (dez/2026). Fonte: planilha "Contrate um Talento - LinkedIn e GitHub".
 // Os 12 autorizaram aparecer no site (dez/2026). Fotos provisórias: avatares do GitHub, até o time
-// enviar as definitivas. Eduardo (avatar padrão) e Rhuan (foto de máscara) ficam com o placeholder.
+// enviar as definitivas. Eduardo Lopes dos Santos, Maria Júlia Batista da Costa e Rhuan Pablo Monteiro
+// da Silva ficaram de fora por falta de foto (decisão do time, dez/2026); entram quando a foto chegar.
 // Ordem alfabética pelo nome.
 export const talents = {
   title: "Conheça nossos talentos",
@@ -88,11 +89,6 @@ export const talents = {
       linkedin: "https://www.linkedin.com/in/itseduarda/",
       github: "https://github.com/etuarda",
       photo: "/assets/talentos/eduarda-silva-santos.jpg",
-    },
-    {
-      name: "Eduardo Lopes dos Santos",
-      linkedin: "https://www.linkedin.com/in/eduardo-lopesdev/",
-      github: "https://github.com/eduardolopesPDA",
     },
     {
       name: "Fabyola da Silva Campos",
@@ -119,10 +115,6 @@ export const talents = {
       photo: "/assets/talentos/luiza-pureza-dos-santos.jpg",
     },
     {
-      name: "Maria Júlia Batista da Costa",
-      linkedin: "https://www.linkedin.com/in/maria-júlia-batista/",
-    },
-    {
       name: "Marta Rebeca de Carvalho Nerys",
       linkedin: "https://www.linkedin.com/in/martarebecanerys/",
       github: "https://github.com/MartaRebeca1503",
@@ -133,11 +125,6 @@ export const talents = {
       linkedin: "https://www.linkedin.com/in/odilon-dev/",
       github: "https://github.com/odilonskt",
       photo: "/assets/talentos/odilon-de-campos.jpg",
-    },
-    {
-      name: "Rhuan Pablo Monteiro da Silva",
-      linkedin: "https://www.linkedin.com/in/rhuan-p/",
-      github: "https://github.com/Rhuan-P",
     },
     {
       name: "Sebastião Cosme Agostinho",

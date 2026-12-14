@@ -27,19 +27,19 @@ export function Talents() {
             {talents.lead}
           </p>
         </div>
-        <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4">
+        <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 sm:gap-6 lg:gap-8">
           {talents.people.map((person) => (
             <li
               key={person.name}
               className="flex flex-col overflow-hidden rounded-2xl border-2 border-ink bg-white"
             >
               {person.photo ? (
-                <div className="relative aspect-[4/5] w-full">
+                <div className="relative aspect-square w-full">
                   <Image
                     src={person.photo}
                     alt={person.name}
                     fill
-                    sizes="(min-width: 1024px) 300px, (min-width: 640px) 33vw, 50vw"
+                    sizes="(min-width: 1280px) 400px, (min-width: 640px) 33vw, 50vw"
                     className="object-cover object-top"
                   />
                 </div>
@@ -47,7 +47,7 @@ export function Talents() {
                 <div
                   role="img"
                   aria-label={ui.photoSpace(person.name)}
-                  className="flex aspect-[4/5] w-full items-center justify-center bg-purple-mid p-3 text-center text-[12px] text-cream sm:text-[13px]"
+                  className="flex aspect-square w-full items-center justify-center bg-purple-mid p-3 text-center text-[12px] text-cream sm:text-[13px]"
                 >
                   [FOTO {firstName(person.name)}]
                 </div>
