@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { PageViewComponent } from "@/common/components";
 import { Hero } from "@/components/contrate/Hero";
 import { Hire } from "@/components/contrate/Hire";
+import { Talents } from "@/components/contrate/Talents";
 import { NewSiteShell } from "@/components/layout/NewSiteShell";
 import { getContent } from "@/content";
 import { pageMetadata } from "@/i18n/metadata";
@@ -25,6 +26,7 @@ export default function ContratePage() {
   return (
     <NewSiteShell>
       <Hero />
+      <Talents />
       <Hire />
       <PageViewComponent pageName="Contrate" />
     </NewSiteShell>

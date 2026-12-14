@@ -42,3 +42,11 @@ export const hire: typeof pt.hire = {
   logos: pt.hire.logos,
   cta: { label: "Ouvrir un poste", href: FORMS.empresas },
 };
+
+export const talents: typeof pt.talents = {
+  title: "Découvrez nos talents",
+  lead: "Des jeunes que nous avons formés et qui sont prêts pour leur prochain poste. Consultez le LinkedIn et le GitHub de chacun.",
+  linkedinLabel: (name) => `LinkedIn de ${name} (s’ouvre dans un nouvel onglet)`,
+  githubLabel: (name) => `GitHub de ${name} (s’ouvre dans un nouvel onglet)`,
+  people: pt.talents.people,
+};
