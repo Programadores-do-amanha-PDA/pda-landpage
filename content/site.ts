@@ -80,7 +80,7 @@ export const footer = {
 
 /** Aviso de cookies do Google Analytics (components/analytics/CookieBanner). */
 export const cookieBanner = {
-  text: "Usamos cookies do Google Analytics para medir as visitas ao site e o resultado dos nossos anúncios. Você pode aceitar ou recusar.",
+  text: "Usamos cookies do Google Analytics para medir as visitas ao site e o resultado dos nossos anúncios.",
   accept: "Aceitar",
   decline: "Recusar",
 };
