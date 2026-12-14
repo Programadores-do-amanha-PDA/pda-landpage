@@ -7,7 +7,11 @@ import { cookieBanner } from "@/content/site";
 
 import { readConsent, saveConsent, type Consent } from "./consent";
 
-/** Aviso de cookies (LGPD). Some depois que a pessoa aceita ou recusa. */
+/**
+ * Aviso de cookies (LGPD). Some depois que a pessoa aceita ou recusa.
+ * Compacto no celular e, no desktop, um card no canto direito (sobre a foto do
+ * hero), para não cobrir os botões do hero na primeira visita.
+ */
 export function CookieBanner() {
   const [open, setOpen] = useState(false);
 
@@ -25,24 +29,30 @@ export function CookieBanner() {
   return (
     <section
       aria-label="Aviso de cookies"
-      className="fixed inset-x-0 bottom-0 z-50 border-t-4 border-yellow bg-ink text-cream"
+      className="fixed inset-x-0 bottom-0 z-50 border-t-4 border-yellow bg-ink text-cream sm:bottom-6 sm:left-auto sm:right-6 sm:w-[min(380px,calc(100vw-48px))] sm:border-4"
     >
-      <div className="mx-auto flex max-w-site flex-col gap-4 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:px-8">
-        <p className="m-0 max-w-[760px] text-[15px] leading-[1.55]">
+      <div className="flex flex-col gap-3 px-5 py-3 sm:gap-4 sm:p-5">
+        <p className="m-0 text-[13px] leading-[1.5] sm:text-[15px]">
           {cookieBanner.text}
         </p>
         <div className="flex shrink-0 flex-wrap gap-3">
           <button
             type="button"
             onClick={() => choose("aceito")}
-            className={buttonClassName("pill-yellow", "cursor-pointer py-3")}
+            className={buttonClassName(
+              "pill-yellow",
+              "cursor-pointer !px-5 !py-2 text-[14px] sm:!py-3",
+            )}
           >
             {cookieBanner.accept}
           </button>
           <button
             type="button"
             onClick={() => choose("recusado")}
-            className={buttonClassName("pill-outline", "cursor-pointer py-3")}
+            className={buttonClassName(
+              "pill-outline",
+              "cursor-pointer !px-5 !py-2 text-[14px] sm:!py-3",
+            )}
           >
             {cookieBanner.decline}
           </button>

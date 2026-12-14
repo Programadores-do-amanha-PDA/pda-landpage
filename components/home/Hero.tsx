@@ -12,10 +12,11 @@ export function Hero() {
       className="overflow-hidden bg-ink bg-dots text-cream"
     >
       <div className="flex flex-wrap items-stretch">
-        <div className="flex min-w-0 flex-[999_1_600px] flex-col justify-center gap-10 py-20 pl-5 pr-5 sm:py-28 sm:pl-[max(32px,calc((100vw-1280px)/2+32px))] sm:pr-12">
+        <div className="flex min-w-0 flex-[999_1_600px] flex-col justify-center gap-6 py-10 pl-5 pr-5 sm:gap-8 sm:py-[clamp(32px,6svh,112px)] sm:pl-[max(32px,calc((100vw-1280px)/2+32px))] sm:pr-12">
+          {/* O título também encolhe pela altura da tela, para os botões caberem na primeira dobra. */}
           <h1
             id="hero-titulo"
-            className="m-0 flex flex-col items-start gap-[0.1em] font-display text-[clamp(48px,8.5vw,150px)] font-normal uppercase leading-[1.08]"
+            className="m-0 flex flex-col items-start gap-[0.1em] font-display text-[clamp(40px,min(8.5vw,calc((100svh-420px)/3.6)),150px)] font-normal uppercase leading-[1.08]"
           >
             {hero.title.map((line, i) => (
               <span
