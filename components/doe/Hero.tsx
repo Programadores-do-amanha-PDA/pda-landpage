@@ -1,10 +1,14 @@
 import { Container } from "@/components/ui/Container";
 import { RichText } from "@/components/ui/RichText";
-import { hero } from "@/content/doe";
 
 import { DonateButton } from "./DonateButton";
+import { InternationalNote } from "./InternationalNote";
+import { useContent } from "@/content";
 
 export function Hero() {
+  const content = useContent();
+  const { hero } = content.doe;
+  const { ui } = content.site;
   return (
     <section aria-labelledby="doe-titulo" className="bg-ink bg-dots text-cream">
       <Container className="flex flex-col gap-10 py-20 sm:py-28">
@@ -25,10 +29,15 @@ export function Hero() {
           <RichText segments={hero.lead} />
         </p>
         <div>
-          <DonateButton action={hero.cta} variant="primary" />
+          <DonateButton
+            action={hero.cta}
+            errorText={ui.donateError}
+            variant="primary"
+          />
         </div>
+        <InternationalNote linkClassName="text-yellow hover:text-cream" />
         <p className="m-0 text-[13px] text-cream/70">
-          Fonte: {hero.source.stat} ·{" "}
+          {ui.source} {hero.source.stat} ·{" "}
           <a
             href={hero.source.href}
             className="text-cream/90 underline hover:text-yellow"

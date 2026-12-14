@@ -1,8 +1,10 @@
 import { Container } from "@/components/ui/Container";
 import { RichText } from "@/components/ui/RichText";
-import { opening } from "@/content/impacto";
+import { useContent } from "@/content";
 
 export function Opening() {
+  const content = useContent();
+  const { opening } = content.impacto;
   return (
     <section
       aria-labelledby="impacto-titulo"

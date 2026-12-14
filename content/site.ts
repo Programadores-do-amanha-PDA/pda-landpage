@@ -84,3 +84,33 @@ export const cookieBanner = {
   accept: "Aceitar",
   decline: "Recusar",
 };
+
+/** Textos da interface que não pertencem a uma seção (leitores de tela, gráficos, avisos). */
+export const ui = {
+  /** Atributo lang do <html> e locale do Open Graph. */
+  htmlLang: "pt-BR",
+  ogLocale: "pt_BR",
+  skipToContent: "Pular para o conteúdo",
+  mainNav: "Principal",
+  languageNav: "Idioma",
+  seals: "Selos e compromissos",
+  cookieBanner: "Aviso de cookies",
+  source: "Fonte:",
+  sources: "Fontes:",
+  testimonial: "Depoimento",
+  boardsAndTeam: "Conselhos e time",
+  support: "Apoie",
+  photoSpace: (name: string) => `Espaço para foto de ${name}`,
+  portraitOf: (name: string) => `Retrato de ${name}`,
+  opensArticle: "(abre a matéria em nova aba)",
+  opensNewTab: "(abre em nova aba)",
+  donateError:
+    "Não foi possível abrir a doação agora. Recarregue a página e tente de novo.",
+  chart: {
+    band: "Faixa",
+    monthlyIncome: "Remuneração mensal",
+    referenceLine: "Linha de referência",
+    workYear: "Ano de trabalho",
+    averagePay: "Remuneração média",
+  },
+};

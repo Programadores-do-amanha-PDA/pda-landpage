@@ -1,9 +1,11 @@
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { RichText } from "@/components/ui/RichText";
-import { hero } from "@/content/contrate";
+import { useContent } from "@/content";
 
 export function Hero() {
+  const content = useContent();
+  const { hero } = content.contrate;
   return (
     <section
       aria-labelledby="contrate-titulo"

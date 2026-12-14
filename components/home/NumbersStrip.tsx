@@ -1,7 +1,9 @@
 import { Container } from "@/components/ui/Container";
-import { numbers } from "@/content/home";
+import { useContent } from "@/content";
 
 export function NumbersStrip() {
+  const content = useContent();
+  const { numbers } = content.home;
   return (
     <section aria-label={numbers.label} className="bg-purple text-cream">
       <Container className="pb-6 pt-14">

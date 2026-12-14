@@ -1,9 +1,11 @@
 import Image from "next/image";
 
 import { SmartLink } from "@/components/ui/SmartLink";
-import { footer } from "@/content/site";
+import { useContent } from "@/content";
 
 export function Footer() {
+  const content = useContent();
+  const { footer, ui } = content.site;
   return (
     <footer className="bg-ink text-[14px] text-cream">
       <div className="mx-auto flex max-w-site flex-col gap-10 px-5 pb-10 pt-16 sm:px-8">
@@ -19,11 +21,12 @@ export function Footer() {
             />
             <span>{footer.tagline}</span>
           </div>
-          {footer.columns.map((col) => (
+          {footer.columns.map((col, i) => (
             <div
               key={col.title}
               className={
-                col.title === "Contato"
+                // A última coluna (contato) é mais larga, para caber o e-mail.
+                i === footer.columns.length - 1
                   ? "flex min-w-0 flex-[1_1_220px] flex-col gap-2"
                   : "flex flex-[1_1_140px] flex-col gap-2"
               }
@@ -48,7 +51,7 @@ export function Footer() {
         </div>
         <div className="flex flex-wrap items-center justify-between gap-6 border-t border-cream/25 pt-6 text-[13px]">
           <ul
-            aria-label="Selos e compromissos"
+            aria-label={ui.seals}
             className="m-0 flex list-none flex-wrap gap-3 p-0"
           >
             {footer.seals.map((seal) => (

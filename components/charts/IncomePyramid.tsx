@@ -1,7 +1,10 @@
 import type { CSSProperties } from "react";
 
-import { formatBRL } from "@/components/charts/SalaryChart";
+import { useLocale } from "next-intl";
+
+import { formatBRLIn } from "@/components/charts/SalaryChart";
 import { cx } from "@/components/ui/cx";
+import { useContent } from "@/content";
 
 type Level = { label: string; value: number; highlight?: boolean };
 
@@ -34,6 +37,9 @@ export function IncomePyramid({
   sources,
   className,
 }: Props) {
+  const locale = useLocale();
+  const { ui } = useContent().site;
+  const formatBRL = (value: number) => formatBRLIn(value, locale);
   const steps = Math.max(levels.length - 1, 1);
 
   return (
@@ -74,7 +80,7 @@ export function IncomePyramid({
       <p className="m-0 text-[13px]">{note}</p>
 
       <p className="m-0 text-[13px]">
-        <strong>{sources.length > 1 ? "Fontes:" : "Fonte:"}</strong>{" "}
+        <strong>{sources.length > 1 ? ui.sources : ui.source}</strong>{" "}
         {sources.join("; ")}.
       </p>
 
@@ -83,8 +89,8 @@ export function IncomePyramid({
           <caption>{title}</caption>
           <thead>
             <tr>
-              <th scope="col">Faixa</th>
-              <th scope="col">Remuneração mensal</th>
+              <th scope="col">{ui.chart.band}</th>
+              <th scope="col">{ui.chart.monthlyIncome}</th>
             </tr>
           </thead>
           <tbody>

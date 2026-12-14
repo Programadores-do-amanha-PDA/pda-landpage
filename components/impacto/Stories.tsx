@@ -2,11 +2,14 @@ import Image from "next/image";
 
 import { Container } from "@/components/ui/Container";
 import { RichText } from "@/components/ui/RichText";
-import { stories } from "@/content/impacto";
+import { useContent } from "@/content";
 
 const firstName = (name: string) => name.split(" ")[0].toUpperCase();
 
 export function Stories() {
+  const content = useContent();
+  const { stories } = content.impacto;
+  const { ui } = content.site;
   return (
     <section aria-labelledby="historias-titulo" className="bg-cream">
       <Container className="flex flex-col gap-12 py-20 sm:py-28">
@@ -45,7 +48,7 @@ export function Stories() {
                     ) : (
                       <div
                         role="img"
-                        aria-label={`Espaço para foto de ${person.name}`}
+                        aria-label={ui.photoSpace(person.name)}
                         className="flex aspect-[4/5] w-full items-center justify-center bg-purple-mid p-3 text-center text-[12px] text-cream sm:text-[13px]"
                       >
                         [FOTO {firstName(person.name)}]

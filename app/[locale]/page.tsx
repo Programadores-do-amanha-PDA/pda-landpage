@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 
 import { PageViewComponent } from "@/common/components";
 import { ClosingCta } from "@/components/home/ClosingCta";
@@ -12,33 +11,24 @@ import { Proof } from "@/components/home/Proof";
 import { SupportCards } from "@/components/home/SupportCards";
 import { Testimonial } from "@/components/home/Testimonial";
 import { NewSiteShell } from "@/components/layout/NewSiteShell";
-import { hero } from "@/content/home";
-import { site } from "@/content/site";
+import { getContent } from "@/content";
+import { pageMetadata } from "@/i18n/metadata";
 
-export const metadata: Metadata = {
-  title: { absolute: site.defaultTitle },
-  description: site.defaultDescription,
-  keywords: site.keywords,
-  alternates: { canonical: "/pt" },
-  openGraph: {
+export function generateMetadata({
+  params,
+}: {
+  params: { locale: string };
+}): Metadata {
+  const { site } = getContent(params.locale).site;
+  return pageMetadata({
+    locale: params.locale,
+    path: "/",
     title: site.defaultTitle,
     description: site.defaultDescription,
-    url: "/pt",
-    images: [
-      {
-        url: hero.image.src,
-        width: hero.image.width,
-        height: hero.image.height,
-        alt: hero.image.alt,
-      },
-    ],
-  },
-};
+  });
+}
 
-export default function HomePage({ params }: { params: { locale: string } }) {
-  // A copy nova só existe em português: /en vai para /pt até haver tradução.
-  if (params.locale !== "pt") redirect("/pt");
-
+export default function HomePage() {
   return (
     <NewSiteShell>
       <Hero />

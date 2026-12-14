@@ -1,10 +1,12 @@
 import { SalaryChart } from "@/components/charts/SalaryChart";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { proof, salaryCurve } from "@/content/home";
+import { useContent } from "@/content";
 
 /** "A prova": texto da curva salarial e o gráfico. */
 export function Proof() {
+  const content = useContent();
+  const { proof, salaryCurve } = content.home;
   return (
     <section
       id="impacto"

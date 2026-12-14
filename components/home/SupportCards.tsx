@@ -1,9 +1,11 @@
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { cx } from "@/components/ui/cx";
-import { support } from "@/content/home";
+import { useContent } from "@/content";
 
 export function SupportCards() {
+  const content = useContent();
+  const { support } = content.home;
   return (
     <section aria-labelledby="apoiar-titulo" className="bg-cream">
       <Container className="flex flex-col gap-12 py-20 sm:py-28">

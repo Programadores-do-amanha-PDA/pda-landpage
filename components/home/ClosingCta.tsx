@@ -1,8 +1,10 @@
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { closing } from "@/content/home";
+import { useContent } from "@/content";
 
 export function ClosingCta() {
+  const content = useContent();
+  const { closing } = content.home;
   return (
     <section
       aria-labelledby="fechamento-titulo"
