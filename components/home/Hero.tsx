@@ -3,7 +3,11 @@ import type { CSSProperties } from "react";
 
 import { Button } from "@/components/ui/Button";
 import { RichText } from "@/components/ui/RichText";
+import { cx } from "@/components/ui/cx";
 import { useContent } from "@/content";
+
+/** Tamanho do texto de abertura em português (124 letras), com uma pequena folga. */
+const LONG_LEAD_CHARS = 125;
 
 export function Hero() {
   const content = useContent();
@@ -20,6 +24,10 @@ export function Hero() {
         line.filter((s) => s.mark === "bar").length * 0.24,
     ),
   );
+  // Texto de abertura mais longo que o do português (es, fr): no celular, 16 px em vez
+  // de 17 px, para ele não ganhar uma linha e o botão principal ficar acima do aviso de cookies.
+  const longLead =
+    hero.lead.reduce((n, s) => n + s.text.length, 0) > LONG_LEAD_CHARS;
   return (
     <section
       id="topo"
@@ -27,7 +35,7 @@ export function Hero() {
       className="overflow-hidden bg-ink bg-dots text-cream"
     >
       <div className="flex flex-wrap items-stretch">
-        <div className="flex min-w-0 flex-[999_1_600px] flex-col justify-center gap-5 pb-10 pt-7 pl-5 pr-5 [container-type:inline-size] sm:gap-8 sm:py-[clamp(32px,6svh,112px)] sm:pl-[max(32px,calc((100vw-1280px)/2+32px))] sm:pr-12">
+        <div className="flex min-w-0 flex-[999_1_600px] flex-col justify-center gap-4 pb-10 pt-5 pl-5 pr-5 [container-type:inline-size] sm:gap-8 sm:py-[clamp(32px,6svh,112px)] sm:pl-[max(32px,calc((100vw-1280px)/2+32px))] sm:pr-12">
           {/* O título encolhe pela altura da tela e pela largura da coluna, para os botões caberem na primeira dobra. */}
           <h1
             id="hero-titulo"
@@ -43,7 +51,12 @@ export function Hero() {
               </span>
             ))}
           </h1>
-          <p className="m-0 max-w-[640px] text-[17px] leading-[1.6] sm:text-[20px]">
+          <p
+            className={cx(
+              "m-0 max-w-[640px] text-[17px] leading-[1.6] sm:text-[20px]",
+              longLead && "max-sm:text-[16px]",
+            )}
+          >
             <RichText segments={hero.lead} />
           </p>
           <div className="flex flex-wrap items-center gap-5">
