@@ -85,13 +85,15 @@ export function MobileMenu({
           ))}
         </ul>
         {children && (
-          // Fecha o menu ao trocar de idioma.
-        <div
-          className="border-t border-ink/15 pt-4"
-          onClick={() => setOpen(false)}
-        >
-          {children}
-        </div>
+          // Fecha o menu ao escolher um idioma (não ao abrir a lista).
+          <div
+            className="border-t border-ink/15 pt-4"
+            onClick={(e) => {
+              if ((e.target as HTMLElement).closest("a")) setOpen(false);
+            }}
+          >
+            {children}
+          </div>
         )}
       </div>
     </>
