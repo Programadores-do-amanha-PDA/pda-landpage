@@ -1,9 +1,11 @@
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { contact } from "@/content/sobre";
+import { useContent } from "@/content";
 
 /** Fechamento da página com o CTA de contato. */
 export function Contact() {
+  const content = useContent();
+  const { contact } = content.sobre;
   return (
     <section aria-labelledby="contato-titulo" className="bg-purple text-cream">
       <Container className="flex flex-col items-start gap-8 py-20 sm:py-24">

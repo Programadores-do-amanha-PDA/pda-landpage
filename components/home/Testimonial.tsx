@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 import { Container } from "@/components/ui/Container";
-import { testimonial as homeTestimonial } from "@/content/home";
+import { useContent } from "@/content";
 
 type Data = {
   quote: string;
@@ -12,13 +12,12 @@ type Data = {
 };
 
 /** Depoimento em destaque. Sem props, usa o da Home. */
-export function Testimonial({
-  testimonial = homeTestimonial,
-}: {
-  testimonial?: Data;
-}) {
+export function Testimonial({ testimonial: custom }: { testimonial?: Data }) {
+  const content = useContent();
+  const { ui } = content.site;
+  const testimonial = custom ?? content.home.testimonial;
   return (
-    <section aria-label="Depoimento" className="bg-ink text-cream">
+    <section aria-label={ui.testimonial} className="bg-ink text-cream">
       <Container
         size="narrow"
         className="flex flex-wrap items-center gap-12 py-20 sm:py-28"
@@ -36,7 +35,7 @@ export function Testimonial({
         ) : (
           <div
             role="img"
-            aria-label={`Espaço para foto de ${testimonial.name}`}
+            aria-label={ui.photoSpace(testimonial.name)}
             className="flex h-[260px] w-[220px] flex-none items-center justify-center rounded-[48px_0_48px_0] bg-purple-mid p-4 text-center text-[13px]"
           >
             {testimonial.photoPlaceholder}

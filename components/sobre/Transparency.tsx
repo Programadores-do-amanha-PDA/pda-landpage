@@ -1,8 +1,11 @@
 import { Container } from "@/components/ui/Container";
-import { transparency } from "@/content/sobre";
+import { useContent } from "@/content";
 
 /** Documentos de auditoria, demonstrações contábeis, estatuto e atas. */
 export function Transparency() {
+  const content = useContent();
+  const { transparency } = content.sobre;
+  const { ui } = content.site;
   return (
     <section
       id="transparencia"
@@ -38,7 +41,7 @@ export function Transparency() {
                     >
                       <span>
                         {doc.label}
-                        <span className="sr-only"> (abre em nova aba)</span>
+                        <span className="sr-only"> {ui.opensNewTab}</span>
                       </span>
                       <svg
                         aria-hidden="true"

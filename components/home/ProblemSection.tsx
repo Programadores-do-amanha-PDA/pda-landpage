@@ -2,9 +2,12 @@ import { Fragment } from "react";
 
 import { Container } from "@/components/ui/Container";
 import { RichText } from "@/components/ui/RichText";
-import { problem } from "@/content/home";
+import { useContent } from "@/content";
 
 export function ProblemSection() {
+  const content = useContent();
+  const { problem } = content.home;
+  const { ui } = content.site;
   return (
     <section
       aria-labelledby="problema-titulo"
@@ -39,7 +42,7 @@ export function ProblemSection() {
           <RichText segments={problem.closing} />
         </p>
         <p className="m-0 text-[13px] text-cream/70">
-          Fontes:{" "}
+          {ui.sources}{" "}
           {problem.sources.map((s, i) => (
             <Fragment key={s.stat}>
               {s.stat} ·{" "}

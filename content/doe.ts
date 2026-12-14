@@ -1,7 +1,7 @@
 // Conteúdo da página /doe. Fonte: docs/redesign/textos-site.md, seção "Doe (/doe)",
 // com as decisões do time (nov/2026): doação pelo pop-up da Doare, botões de valor
 // R$ 30 / R$ 100 / R$ 500 / Outro valor, sem os widgets da campanha e sem a seção de mentoria.
-import type { RichLine, Segment } from "./types";
+import type { LinkItem, RichLine, Segment } from "./types";
 import { DOARE, SOURCES } from "./links";
 
 export const meta = {
@@ -107,3 +107,9 @@ export const result = {
   details: "Turma 2 · Belém, PA",
   cta: { label: "Doar agora", payboxId: DOARE.payboxId.geral } as DonateAction,
 };
+
+/**
+ * Aviso para quem doa de fora do Brasil, ao lado dos botões de doar (só nas traduções).
+ * O pop-up da Doare cobra em reais; o e-mail atende quem quer doar em outra moeda.
+ */
+export const international = null as null | { text: string; contact: LinkItem };

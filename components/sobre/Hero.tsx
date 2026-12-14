@@ -1,8 +1,10 @@
 import { Container } from "@/components/ui/Container";
 import { RichText } from "@/components/ui/RichText";
-import { hero } from "@/content/sobre";
+import { useContent } from "@/content";
 
 export function Hero() {
+  const content = useContent();
+  const { hero } = content.sobre;
   return (
     <section aria-labelledby="sobre-titulo" className="bg-ink bg-dots text-cream">
       <Container className="flex flex-col gap-10 py-20 sm:py-28">

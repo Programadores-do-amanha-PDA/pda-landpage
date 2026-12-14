@@ -2,10 +2,12 @@ import Image from "next/image";
 
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { hire } from "@/content/contrate";
+import { useContent } from "@/content";
 
 /** Contrate: perfil dos talentos, empresas que já contrataram e CTA para abrir vaga. */
 export function Hire() {
+  const content = useContent();
+  const { hire } = content.contrate;
   return (
     <section aria-labelledby="contrate-titulo" className="bg-cream text-ink">
       <Container className="flex flex-col gap-12 py-20 sm:py-28">

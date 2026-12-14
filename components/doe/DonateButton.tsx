@@ -41,6 +41,8 @@ function waitForPaybox(): Promise<Paybox | null> {
 
 type Props = {
   action: DonateAction;
+  /** Mensagem se o pop-up não abrir (vem de content, no idioma da página). */
+  errorText: string;
   variant?: Variant;
   arrow?: boolean;
   className?: string;
@@ -49,6 +51,7 @@ type Props = {
 /** Botão que abre o pop-up de doação da Doare com o payboxId informado. */
 export function DonateButton({
   action,
+  errorText,
   variant = "primary",
   arrow = variant === "primary",
   className,
@@ -83,8 +86,7 @@ export function DonateButton({
         {arrow && <ButtonArrow />}
       </button>
       <span role="status" className="text-[13px] font-bold empty:hidden">
-        {status === "error" &&
-          "Não foi possível abrir a doação agora. Recarregue a página e tente de novo."}
+        {status === "error" && errorText}
       </span>
     </span>
   );

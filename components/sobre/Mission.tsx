@@ -1,9 +1,11 @@
 import { Container } from "@/components/ui/Container";
 import { RichText } from "@/components/ui/RichText";
-import { mission } from "@/content/sobre";
+import { useContent } from "@/content";
 
 /** Missão (com o trecho principal em destaque) e valores. */
 export function Mission() {
+  const content = useContent();
+  const { mission } = content.sobre;
   return (
     <section aria-labelledby="missao-titulo" className="bg-cream text-ink">
       <Container className="flex flex-col gap-14 py-20 sm:py-28">

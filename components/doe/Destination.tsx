@@ -1,7 +1,9 @@
 import { Container } from "@/components/ui/Container";
-import { destination } from "@/content/doe";
+import { useContent } from "@/content";
 
 export function Destination() {
+  const content = useContent();
+  const { destination } = content.doe;
   return (
     <section aria-labelledby="destino-titulo" className="bg-cream text-ink">
       <Container className="flex flex-col gap-10 py-20 sm:py-28">

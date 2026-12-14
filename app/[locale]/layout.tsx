@@ -9,36 +9,43 @@ import "../globals.css";
 import { dela_gothic, ibm_plex_sans } from "../fonts";
 import AppProviders from "@/common/context";
 import { SITE_URL } from "@/content/links";
-import { site } from "@/content/site";
-import { routing } from "@/i18n/routing";
+import { getContent } from "@/content";
+import { isLocale } from "@/i18n/routing";
 
 // Textos neutros: sem referência a raça ou etnia (CLAUDE.md, "Regras de conteúdo").
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: site.name,
-  authors: {
-    name: site.name,
-    url: `${SITE_URL}/`,
-  },
-  description: site.defaultDescription,
-  keywords: site.keywords,
-  openGraph: {
+export function generateMetadata({
+  params,
+}: {
+  params: { locale: string };
+}): Metadata {
+  const { site, ui } = getContent(params.locale).site;
+  return {
+    metadataBase: new URL(SITE_URL),
     title: site.name,
+    authors: {
+      name: site.name,
+      url: `${SITE_URL}/`,
+    },
     description: site.defaultDescription,
-    url: `${SITE_URL}/`,
-    type: "website",
-    images: [
-      {
-        url: `${SITE_URL}/assets/Logo_PDA_Horizontal_FundoRoxo.png`,
-        width: 800,
-        height: 600,
-        alt: site.name,
-      },
-    ],
-    siteName: site.name,
-    locale: "pt-BR",
-  },
-};
+    keywords: site.keywords,
+    openGraph: {
+      title: site.name,
+      description: site.defaultDescription,
+      url: `${SITE_URL}/`,
+      type: "website",
+      images: [
+        {
+          url: `${SITE_URL}/assets/Logo_PDA_Horizontal_FundoRoxo.png`,
+          width: 800,
+          height: 600,
+          alt: site.name,
+        },
+      ],
+      siteName: site.name,
+      locale: ui.ogLocale,
+    },
+  };
+}
 
 export default async function LocaleLayout({
   children,
@@ -48,7 +55,7 @@ export default async function LocaleLayout({
   params: { locale: string };
 }>) {
   // Caminhos que não começam com um idioma válido (ex.: /teste-404) viram 404, não 500.
-  if (!routing.locales.includes(params.locale as (typeof routing.locales)[number])) {
+  if (!isLocale(params.locale)) {
     notFound();
   }
 
@@ -56,7 +63,7 @@ export default async function LocaleLayout({
 
   return (
     <html
-      lang="pt-BR"
+      lang={getContent(params.locale).site.ui.htmlLang}
       className={`w-full h-full flex  ${ibm_plex_sans.variable} ${dela_gothic.variable} font-ibm-plex-sans`}
       suppressHydrationWarning
     >

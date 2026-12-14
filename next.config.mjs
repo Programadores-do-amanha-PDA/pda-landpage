@@ -21,21 +21,21 @@ const nextConfig = {
         permanent: true,
       },
       {
-        // As páginas novas só existem em português.
-        source: "/en",
-        destination: "/pt",
-        permanent: true,
-      },
-      {
-        source: "/en/:page(impacto|sobre|doe|contrate)",
-        destination: "/pt/:page",
-        permanent: true,
-      },
-      {
         // "Contrate um talento" saiu de /empresas para /contrate (nov/2026). O redirect é
         // temporário porque /empresas vai virar a página de empresas que querem doar.
-        source: "/:locale(pt|en)/empresas",
+        source: "/pt/empresas",
         destination: "/pt/contrate",
+        permanent: false,
+      },
+      {
+        source: "/en/empresas",
+        destination: "/en/hire",
+        permanent: false,
+      },
+      {
+        // As páginas antigas só existem em português e inglês.
+        source: "/:locale(es|fr)/:page(who-we-are|hire-a-talent)",
+        destination: "/en/:page",
         permanent: false,
       },
     ];

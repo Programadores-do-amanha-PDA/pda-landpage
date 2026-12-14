@@ -1,36 +1,49 @@
 import type { MetadataRoute } from "next";
 
+import { getContent } from "@/content";
+import { localizedPath } from "@/i18n/metadata";
+import { routing, type Pathname } from "@/i18n/routing";
+
 const SITE_URL = "https://programadoresdoamanha.org.br";
 
-// Rotas públicas reais do site, em português e inglês.
-const paths = [
-  "",
-  "/impacto",
-  "/sobre",
-  "/doe",
-  "/contrate",
-  "/who-we-are",
-  "/hire-a-talent",
+// Páginas novas: uma entrada por idioma, com o endereço traduzido e as alternativas.
+const pages: { path: Pathname; priority: number }[] = [
+  { path: "/", priority: 1 },
+  { path: "/impacto", priority: 0.9 },
+  { path: "/sobre", priority: 0.7 },
+  { path: "/doe", priority: 0.7 },
+  { path: "/contrate", priority: 0.7 },
 ];
 
-// Páginas novas que só existem em português (/en redireciona para /pt).
-const ptOnly = new Set(["", "/impacto", "/sobre", "/doe", "/contrate"]);
+// Páginas antigas: só em português e inglês, com o mesmo endereço.
+const legacyPaths = ["/who-we-are", "/hire-a-talent"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return paths.map((path) => ({
+  const localized = pages.flatMap(({ path, priority }) => {
+    const languages: Record<string, string> = {};
+    for (const l of routing.locales) {
+      languages[getContent(l).site.ui.htmlLang] =
+        `${SITE_URL}${localizedPath(l, path)}`;
+    }
+    return routing.locales.map((locale) => ({
+      url: `${SITE_URL}${localizedPath(locale, path)}`,
+      changeFrequency: "monthly" as const,
+      priority,
+      alternates: { languages },
+    }));
+  });
+
+  const legacy = legacyPaths.map((path) => ({
     url: `${SITE_URL}/pt${path}`,
-    changeFrequency: "monthly",
-    priority: path === "" ? 1 : path === "/impacto" ? 0.9 : 0.7,
-    // Páginas só em português não têm alternativa em inglês.
-    ...(ptOnly.has(path)
-      ? {}
-      : {
-          alternates: {
-            languages: {
-              "pt-BR": `${SITE_URL}/pt${path}`,
-              en: `${SITE_URL}/en${path}`,
-            },
-          },
-        }),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+    alternates: {
+      languages: {
+        "pt-BR": `${SITE_URL}/pt${path}`,
+        en: `${SITE_URL}/en${path}`,
+      },
+    },
   }));
+
+  return [...localized, ...legacy];
 }

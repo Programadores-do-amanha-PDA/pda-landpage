@@ -1,7 +1,9 @@
 import { Container } from "@/components/ui/Container";
-import { highlights } from "@/content/impacto";
+import { useContent } from "@/content";
 
 export function Highlights() {
+  const content = useContent();
+  const { highlights } = content.impacto;
   return (
     <section aria-label={highlights.label} className="bg-purple text-cream">
       <Container className="pb-12 pt-16 sm:pt-20">

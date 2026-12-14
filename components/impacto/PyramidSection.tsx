@@ -1,9 +1,11 @@
 import { IncomePyramid } from "@/components/charts/IncomePyramid";
 import { Container } from "@/components/ui/Container";
 import { RichText } from "@/components/ui/RichText";
-import { pyramid } from "@/content/impacto";
+import { useContent } from "@/content";
 
 export function PyramidSection() {
+  const content = useContent();
+  const { pyramid } = content.impacto;
   return (
     <section aria-labelledby="piramide-titulo" className="bg-cream">
       <Container className="flex flex-wrap items-center gap-16 py-20 sm:py-28">
