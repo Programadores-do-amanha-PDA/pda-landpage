@@ -59,3 +59,87 @@ export const hire = {
   ] as { name: string; src: string; width: number; height: number }[],
   cta: { label: "Abrir uma vaga", href: FORMS.empresas } as LinkItem,
 };
+
+/** Talento da vitrine. Nome e links não são traduzidos. */
+export type Talent = {
+  name: string;
+  linkedin: string;
+  /** Sem GitHub na Base Alumni: o card mostra só o LinkedIn. */
+  github?: string;
+  /**
+   * Foto em public/assets/talentos (ex.: "/assets/talentos/eduarda-silva-santos.jpg").
+   * Sem foto, o card mostra o placeholder [FOTO NOME].
+   */
+  photo?: string;
+};
+
+// Vitrine de talentos (dez/2026). Fonte: planilha "Contrate um Talento - LinkedIn e GitHub".
+// Publicar só jovens que autorizaram aparecer no site. As fotos são enviadas pelo time.
+// Ordem alfabética pelo nome.
+export const talents = {
+  title: "Conheça nossos talentos",
+  lead: "Jovens que formamos e que estão prontos para a próxima vaga. Veja o LinkedIn e o GitHub de cada um.",
+  linkedinLabel: (name: string) => `LinkedIn de ${name} (abre em nova aba)`,
+  githubLabel: (name: string) => `GitHub de ${name} (abre em nova aba)`,
+  people: [
+    {
+      name: "Eduarda Silva Santos",
+      linkedin: "https://www.linkedin.com/in/itseduarda/",
+      github: "https://github.com/etuarda",
+    },
+    {
+      name: "Eduardo Lopes dos Santos",
+      linkedin: "https://www.linkedin.com/in/eduardo-lopesdev/",
+      github: "https://github.com/eduardolopesPDA",
+    },
+    {
+      name: "Fabyola da Silva Campos",
+      linkedin: "https://www.linkedin.com/in/fabyola-campos/",
+      github: "https://github.com/fabyolafc",
+    },
+    {
+      name: "Grazielle Nascimento Ferreira",
+      linkedin: "https://www.linkedin.com/in/grazielle-nascimento-software-developer/",
+      github: "https://github.com/GrazielleNascimento",
+    },
+    {
+      name: "Jorge Assunção Neto",
+      linkedin: "https://www.linkedin.com/in/jorge-assunção-neto-575252366/",
+      github: "https://github.com/jorgenet0h",
+    },
+    {
+      name: "Luiza Pureza dos Santos",
+      linkedin: "https://www.linkedin.com/in/luiza-pureza/",
+      github: "https://github.com/luizapureza",
+    },
+    {
+      name: "Maria Júlia Batista da Costa",
+      linkedin: "https://www.linkedin.com/in/maria-júlia-batista/",
+    },
+    {
+      name: "Marta Rebeca de Carvalho Nerys",
+      linkedin: "https://www.linkedin.com/in/martarebecanerys/",
+      github: "https://github.com/MartaRebeca1503",
+    },
+    {
+      name: "Odilon de Campos",
+      linkedin: "https://www.linkedin.com/in/odilon-dev/",
+      github: "https://github.com/odilonskt",
+    },
+    {
+      name: "Rhuan Pablo Monteiro da Silva",
+      linkedin: "https://www.linkedin.com/in/rhuan-p/",
+      github: "https://github.com/Rhuan-P",
+    },
+    {
+      name: "Sebastião Cosme Agostinho",
+      linkedin: "https://www.linkedin.com/in/sebastião-cosme/",
+      github: "https://github.com/scosme20",
+    },
+    {
+      name: "Stella Gonçalves Mendonça",
+      linkedin: "https://www.linkedin.com/in/stella-goncalves-mendonca/",
+      github: "https://github.com/stellag2003",
+    },
+  ] as Talent[],
+};
