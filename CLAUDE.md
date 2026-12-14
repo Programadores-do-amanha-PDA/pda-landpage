@@ -44,10 +44,11 @@ Em `/doe`, as decisões do time (nov/2026) também vencem o `textos-site.md`. O 
 - O português (`content/*.ts`) é a fonte. As traduções ficam em `content/en`, `content/es` e `content/fr`, com a mesma estrutura (o TypeScript confere), e os componentes leem o idioma da página com `useContent()` (`content/index.ts`). **Ao mudar um texto em português, mude também nos três idiomas**, mantendo as regras de conteúdo (baixa renda, sem travessão, primeira pessoa). Os depoimentos dos alumni são traduzidos fielmente; nomes, empresas, cidades e nomes das fontes de dados não são traduzidos.
 - As traduções foram feitas e revisadas pelo Claude, sem revisão de falante nativo (dez/2026).
 - Em `/doe` fora do português, um aviso (`international` em `content/*/doe.ts`) explica que o pop-up da Doare cobra em reais e indica o e-mail de contato para doações do exterior.
-- As páginas antigas (`/who-we-are`, `/hire-a-talent`) seguem só em `pt` e `en`; em `es` e `fr` redirecionam para `en`.
+- A página antiga `/who-we-are` segue só em `pt` e `en`; em `es` e `fr` redireciona para `en`.
+- A página antiga `/hire-a-talent` saiu do ar (dez/2026), substituída pela vitrine de talentos de `/contrate`. Os endereços antigos (`/hire-a-talent` e `/contrate-um-talento`, em todos os idiomas) redirecionam para `/contrate` (308, em `redirects()` do `next.config.mjs`). A API `app/api/student` e o banco MongoDB que ela usava continuam no código.
 - Conteúdo estático em arquivos (`content/*.ts` ou MDX). Nada de CMS por enquanto.
 - Componentes novos em `components/`, conteúdo em `content/`, links em `content/links.ts`.
-- **Não mexer** em `app/[locale]/hire-a-talent`, `app/[locale]/who-we-are`, `app/api/*` e nos módulos que elas usam (`modules/hire-a-talent`, `modules/who-we-are`, banco MongoDB). O futuro delas ainda vai ser decidido; só garanta que continuem funcionando.
+- **Não mexer** em `app/[locale]/who-we-are`, `app/api/*` e nos módulos que elas usam (`modules/who-we-are`, banco MongoDB). O futuro delas ainda vai ser decidido; só garanta que continuem funcionando.
 - Manter Mixpanel (`PageViewComponent`), `@vercel/analytics` e `@vercel/speed-insights`.
 - Google Analytics 4 (`GA4_ID` em `content/links.ts`) para o Google Ad Grants: carrega só depois do aceite no aviso de cookies (`components/analytics`). As conversões são os eventos `doar_clique`, `contratar_clique`, `inscricao_clique` e `mentoria_clique`; um link novo para os Google Forms entra sozinho pelo destino do link (`components/analytics/events.ts`).
 

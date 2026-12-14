@@ -41,9 +41,8 @@ export const routing = defineRouting({
       es: "/contrata",
       fr: "/recruter",
     },
-    // Páginas antigas: só em pt e en (es e fr redirecionam para en no next.config.mjs).
+    // Página antiga: só em pt e en (es e fr redirecionam para en no next.config.mjs).
     "/who-we-are": "/who-we-are",
-    "/hire-a-talent": "/hire-a-talent",
   },
 });
 

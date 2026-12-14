@@ -18,10 +18,6 @@ const LanguageSwitcher = () => {
       return "/who-we-are";
     } else if (pathParts[1] === "/who-we-are" && locale === "en") {
       return "/quem-somos";
-    } else if (pathParts[1] === "/contrate-um-talento" && locale === "pt") {
-      return "/hire-a-talent";
-    } else if (pathParts[1] === "/hire-a-talent" && locale === "en") {
-      return "/contrate-um-talento";
     }
 
     return pathParts[1];

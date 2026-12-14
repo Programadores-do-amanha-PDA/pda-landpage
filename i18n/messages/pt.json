@@ -16,7 +16,7 @@
         },
         "hireATalent": {
             "title": "Contrate um Talento",
-            "href": "/contrate-um-talento"
+            "href": "/contrate"
         }
     },
     "home": {
@@ -283,28 +283,6 @@
             }
         }
     },
-    "hire-a-talent": {
-        "emptyState": {
-            "start": "Estamos atualizando o banco de Talentos!",
-            "end": "Por favor, volte mais tarde!",
-            "button": "Voltar para a página inicial"
-        },
-        "HireUs": {
-            "title": "Contrate diretamente conosco!",
-            "button": "Entre em contato",
-            "formTitle": "CONTRATE CONOSCO"
-        },
-        "StudentsCardsContainer": {
-            "technologies": "Tecnologias",
-            "interestAreas": "Areas de Interesse",
-            "searchPlaceholder": "Procurando por alguém?",
-            "resetFilters": "Limpar filtros",
-            "emptySearchState": "Nenhum talento foi encontrado"
-        },
-        "Card": {
-            "technologies": "Tecnologias:"
-        }
-    },
     "WannaSupport": {
         "title": "QUERO APOIAR",
         "successTitle": "Mensagem enviada com sucesso!",
@@ -327,7 +305,7 @@
             },
             "hire": {
                 "title": "Contrate um Talento",
-                "href": "/contrate-um-talento"
+                "href": "/contrate"
             },
             "voluntary": {
                 "title": "Seja Voluntário"
