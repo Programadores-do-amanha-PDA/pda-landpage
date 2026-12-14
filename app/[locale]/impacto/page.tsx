@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 
 import { PageViewComponent } from "@/common/components";
 import { CurveSection } from "@/components/impacto/CurveSection";
@@ -10,38 +9,24 @@ import { PyramidSection } from "@/components/impacto/PyramidSection";
 import { Stories } from "@/components/impacto/Stories";
 import { SupportCta } from "@/components/impacto/SupportCta";
 import { NewSiteShell } from "@/components/layout/NewSiteShell";
-import { hero } from "@/content/home";
-import { meta } from "@/content/impacto";
-import { site } from "@/content/site";
+import { getContent } from "@/content";
+import { pageMetadata } from "@/i18n/metadata";
 
-export const metadata: Metadata = {
-  title: { absolute: meta.title },
-  description: meta.description,
-  keywords: site.keywords,
-  alternates: { canonical: "/pt/impacto" },
-  openGraph: {
-    title: meta.title,
-    description: meta.description,
-    url: "/pt/impacto",
-    images: [
-      {
-        url: hero.image.src,
-        width: hero.image.width,
-        height: hero.image.height,
-        alt: hero.image.alt,
-      },
-    ],
-  },
-};
-
-export default function ImpactoPage({
+export function generateMetadata({
   params,
 }: {
   params: { locale: string };
-}) {
-  // A copy nova só existe em português: /en/impacto vai para /pt/impacto até haver tradução.
-  if (params.locale !== "pt") redirect("/pt/impacto");
+}): Metadata {
+  const { meta } = getContent(params.locale).impacto;
+  return pageMetadata({
+    locale: params.locale,
+    path: "/impacto",
+    title: meta.title,
+    description: meta.description,
+  });
+}
 
+export default function ImpactoPage() {
   return (
     <NewSiteShell>
       <Opening />

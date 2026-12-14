@@ -1,7 +1,9 @@
 import { Container } from "@/components/ui/Container";
-import { permanence } from "@/content/impacto";
+import { useContent } from "@/content";
 
 export function Permanence() {
+  const content = useContent();
+  const { permanence } = content.impacto;
   return (
     <section aria-labelledby="permanencia-titulo" className="bg-white">
       <Container className="flex flex-col gap-12 py-20 sm:py-28">

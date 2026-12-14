@@ -1,12 +1,15 @@
 import Image from "next/image";
 
 import { Container } from "@/components/ui/Container";
-import { boards } from "@/content/sobre";
+import { useContent } from "@/content";
 
 /** Conselho de administração, conselho fiscal e time. */
 export function Board() {
+  const content = useContent();
+  const { boards } = content.sobre;
+  const { ui } = content.site;
   return (
-    <section aria-label="Conselhos e time" className="bg-white text-ink">
+    <section aria-label={ui.boardsAndTeam} className="bg-white text-ink">
       <Container className="flex flex-col gap-20 py-20 sm:py-28">
         {boards.map((group) => (
           <div key={group.id} className="flex flex-col gap-10">
@@ -29,7 +32,7 @@ export function Board() {
                     {member.photo ? (
                       <Image
                         src={member.photo}
-                        alt={`Retrato de ${member.name}`}
+                        alt={ui.portraitOf(member.name)}
                         fill
                         sizes="(min-width: 1280px) 300px, (min-width: 480px) 45vw, 100vw"
                         className="object-cover"

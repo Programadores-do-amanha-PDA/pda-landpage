@@ -2,9 +2,11 @@ import Image from "next/image";
 
 import { Container } from "@/components/ui/Container";
 import { cx } from "@/components/ui/cx";
-import { partners } from "@/content/home";
+import { useContent } from "@/content";
 
 export function Partners() {
+  const content = useContent();
+  const { partners } = content.home;
   return (
     <section aria-labelledby="parceiros-titulo" className="bg-white">
       <Container className="flex flex-col gap-10 py-20 sm:py-24">

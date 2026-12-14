@@ -1,9 +1,11 @@
 import { SalaryChart } from "@/components/charts/SalaryChart";
 import { Container } from "@/components/ui/Container";
-import { salaryCurve } from "@/content/home";
-import { curve } from "@/content/impacto";
+import { useContent } from "@/content";
 
 export function CurveSection() {
+  const content = useContent();
+  const { salaryCurve } = content.home;
+  const { curve } = content.impacto;
   return (
     <section aria-labelledby="curva-titulo" className="bg-ink text-cream">
       <Container className="flex flex-col gap-12 py-20 sm:py-28">

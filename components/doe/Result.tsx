@@ -1,10 +1,13 @@
 import { Container } from "@/components/ui/Container";
-import { result } from "@/content/doe";
 
 import { DonateButton } from "./DonateButton";
+import { useContent } from "@/content";
 
 /** Resultados da rede alumni, depoimento e CTA final. */
 export function Result() {
+  const content = useContent();
+  const { result } = content.doe;
+  const { ui } = content.site;
   return (
     <section aria-labelledby="resultado-titulo" className="bg-ink text-cream">
       <Container className="flex flex-col gap-12 py-20 sm:py-28">
@@ -40,7 +43,11 @@ export function Result() {
           </figcaption>
         </figure>
         <div>
-          <DonateButton action={result.cta} variant="primary" />
+          <DonateButton
+            action={result.cta}
+            errorText={ui.donateError}
+            variant="primary"
+          />
         </div>
       </Container>
     </section>

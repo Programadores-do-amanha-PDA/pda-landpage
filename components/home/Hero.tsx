@@ -1,10 +1,25 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 
 import { Button } from "@/components/ui/Button";
 import { RichText } from "@/components/ui/RichText";
-import { hero } from "@/content/home";
+import { useContent } from "@/content";
 
 export function Hero() {
+  const content = useContent();
+  const { hero } = content.home;
+  // Largura (em em) da linha mais longa do título, estimada pelo número de letras da Anton
+  // (cerca de 0,445 em cada), mais o espaço entre trechos e a folga das barras amarelas.
+  // Limita a fonte à largura da coluna, para o título ficar em 3 linhas em todo idioma
+  // e os botões caberem na primeira dobra.
+  const titleEm = Math.max(
+    ...hero.title.map(
+      (line) =>
+        line.reduce((n, s) => n + s.text.length, 0) * 0.445 +
+        (line.length - 1) * 0.22 +
+        line.filter((s) => s.mark === "bar").length * 0.24,
+    ),
+  );
   return (
     <section
       id="topo"
@@ -12,11 +27,12 @@ export function Hero() {
       className="overflow-hidden bg-ink bg-dots text-cream"
     >
       <div className="flex flex-wrap items-stretch">
-        <div className="flex min-w-0 flex-[999_1_600px] flex-col justify-center gap-5 pb-10 pt-7 pl-5 pr-5 sm:gap-8 sm:py-[clamp(32px,6svh,112px)] sm:pl-[max(32px,calc((100vw-1280px)/2+32px))] sm:pr-12">
-          {/* O título também encolhe pela altura da tela, para os botões caberem na primeira dobra. */}
+        <div className="flex min-w-0 flex-[999_1_600px] flex-col justify-center gap-5 pb-10 pt-7 pl-5 pr-5 [container-type:inline-size] sm:gap-8 sm:py-[clamp(32px,6svh,112px)] sm:pl-[max(32px,calc((100vw-1280px)/2+32px))] sm:pr-12">
+          {/* O título encolhe pela altura da tela e pela largura da coluna, para os botões caberem na primeira dobra. */}
           <h1
             id="hero-titulo"
-            className="m-0 flex flex-col items-start gap-[0.1em] font-display text-[clamp(40px,min(8.5vw,calc((100svh-420px)/3.6)),150px)] font-normal uppercase leading-[1.08]"
+            style={{ "--title-em": titleEm.toFixed(2) } as CSSProperties}
+            className="m-0 flex flex-col items-start gap-[0.1em] font-display text-[clamp(40px,min(8.5vw,calc((100svh-420px)/3.6),calc(100cqi/var(--title-em))),150px)] font-normal uppercase leading-[1.08]"
           >
             {hero.title.map((line, i) => (
               <span

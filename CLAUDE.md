@@ -40,7 +40,11 @@ Em `/doe`, as decisões do time (nov/2026) também vencem o `textos-site.md`. O 
 
 - Repositório que está no ar: `Programadores-do-amanha-PDA/pda-landpage` (este). O antigo `prog-do-amanha/programadoresdoamanha` não é o site publicado.
 - **Next.js 14 com App Router + TypeScript + Tailwind CSS**, já usado aqui. As páginas novas não usam os componentes antigos de `common/` nem de `modules/`.
-- Idiomas via `next-intl` (`/pt` e `/en`, padrão `pt`). A copy nova só existe em português: as páginas novas saem em PT e o `/en` delas redireciona para `/pt` até haver tradução.
+- Idiomas via `next-intl`: `/pt` (padrão), `/en`, `/es` e `/fr` (dez/2026). Os endereços das páginas novas são traduzidos (`pathnames` em `i18n/routing.ts`): `/impacto` é `/en/impact`, `/es/impacto` e `/fr/impact`; `/sobre` é `/en/about`, `/es/quienes-somos` e `/fr/a-propos`; `/doe` é `/en/donate`, `/es/donar` e `/fr/faire-un-don`; `/contrate` é `/en/hire`, `/es/contrata` e `/fr/recruter`. Nos componentes, links internos usam a chave em português (`ROUTES`) e o `SmartLink` traduz.
+- O português (`content/*.ts`) é a fonte. As traduções ficam em `content/en`, `content/es` e `content/fr`, com a mesma estrutura (o TypeScript confere), e os componentes leem o idioma da página com `useContent()` (`content/index.ts`). **Ao mudar um texto em português, mude também nos três idiomas**, mantendo as regras de conteúdo (baixa renda, sem travessão, primeira pessoa). Os depoimentos dos alumni são traduzidos fielmente; nomes, empresas, cidades e nomes das fontes de dados não são traduzidos.
+- As traduções foram feitas e revisadas pelo Claude, sem revisão de falante nativo (dez/2026).
+- Em `/doe` fora do português, um aviso (`international` em `content/*/doe.ts`) explica que o pop-up da Doare cobra em reais e indica o e-mail de contato para doações do exterior.
+- As páginas antigas (`/who-we-are`, `/hire-a-talent`) seguem só em `pt` e `en`; em `es` e `fr` redirecionam para `en`.
 - Conteúdo estático em arquivos (`content/*.ts` ou MDX). Nada de CMS por enquanto.
 - Componentes novos em `components/`, conteúdo em `content/`, links em `content/links.ts`.
 - **Não mexer** em `app/[locale]/hire-a-talent`, `app/[locale]/who-we-are`, `app/api/*` e nos módulos que elas usam (`modules/hire-a-talent`, `modules/who-we-are`, banco MongoDB). O futuro delas ainda vai ser decidido; só garanta que continuem funcionando.

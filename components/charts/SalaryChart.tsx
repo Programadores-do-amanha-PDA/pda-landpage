@@ -1,4 +1,7 @@
+import { useLocale } from "next-intl";
+
 import { cx } from "@/components/ui/cx";
+import { useContent } from "@/content";
 
 type Point = { label: string; value: number };
 
@@ -11,8 +14,18 @@ type Props = {
   className?: string;
 };
 
-export const formatBRL = (value: number) =>
-  `R$ ${value.toLocaleString("pt-BR")}`;
+// Separador de milhar de cada idioma. Em espanhol, o formato "es" não separa números de
+// 4 dígitos (8034), então usa o ponto, como em português.
+const NUMBER_LOCALE: Record<string, string> = {
+  pt: "pt-BR",
+  en: "en-US",
+  es: "pt-BR",
+  fr: "fr-FR",
+};
+
+/** Valor em reais com o separador de milhar do idioma (R$ 8.034, R$ 8,034, R$ 8 034). */
+export const formatBRLIn = (value: number, locale = "pt") =>
+  `R$ ${value.toLocaleString(NUMBER_LOCALE[locale] ?? "pt-BR")}`;
 
 /** Curva salarial em barras HTML/CSS. Os dados também vão numa tabela para leitores de tela. */
 export function SalaryChart({
@@ -22,6 +35,9 @@ export function SalaryChart({
   scaleMax = 10000,
   className,
 }: Props) {
+  const locale = useLocale();
+  const { chart } = useContent().site.ui;
+  const formatBRL = (value: number) => formatBRLIn(value, locale);
   const pct = (v: number) => `${(v / scaleMax) * 100}%`;
   const last = data.length - 1;
   const referenceText = `${reference.label} · ${formatBRL(reference.value)}`;
@@ -84,12 +100,12 @@ export function SalaryChart({
       <div className="sr-only">
         <table>
           <caption>
-            {title}. Linha de referência: {referenceText}.
+            {title}. {chart.referenceLine}: {referenceText}.
           </caption>
           <thead>
             <tr>
-              <th scope="col">Ano de trabalho</th>
-              <th scope="col">Remuneração média</th>
+              <th scope="col">{chart.workYear}</th>
+              <th scope="col">{chart.averagePay}</th>
             </tr>
           </thead>
           <tbody>

@@ -2,9 +2,12 @@ import Image from "next/image";
 
 import { Container } from "@/components/ui/Container";
 import { cx } from "@/components/ui/cx";
-import { media } from "@/content/sobre";
+import { useContent } from "@/content";
 
 export function Media() {
+  const content = useContent();
+  const { media } = content.sobre;
+  const { ui } = content.site;
   return (
     <section
       id="na-midia"
@@ -34,7 +37,7 @@ export function Media() {
               >
                 <Image
                   src={item.src}
-                  alt={`${item.name} (abre a matéria em nova aba)`}
+                  alt={`${item.name} ${ui.opensArticle}`}
                   fill
                   sizes="220px"
                   className="object-contain p-5"

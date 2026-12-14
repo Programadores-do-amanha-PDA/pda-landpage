@@ -1,7 +1,9 @@
 import { Container } from "@/components/ui/Container";
-import { pillars } from "@/content/home";
+import { useContent } from "@/content";
 
 export function Pillars() {
+  const content = useContent();
+  const { pillars } = content.home;
   return (
     <section aria-labelledby="fazemos-titulo" className="bg-white">
       <Container className="flex flex-col gap-8 py-20 sm:py-28">
