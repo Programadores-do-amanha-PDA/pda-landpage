@@ -15,8 +15,8 @@ const pages: { path: Pathname; priority: number }[] = [
   { path: "/contrate", priority: 0.7 },
 ];
 
-// Páginas antigas: só em português e inglês, com o mesmo endereço.
-const legacyPaths = ["/who-we-are", "/hire-a-talent"];
+// Página antiga: só em português e inglês, com o mesmo endereço.
+const legacyPaths = ["/who-we-are"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const localized = pages.flatMap(({ path, priority }) => {
