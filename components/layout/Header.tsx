@@ -64,7 +64,7 @@ export function Header() {
           </SmartLink>
           {/* O seletor de idioma vai dentro do menu, para o header caber numa linha em 360 px. */}
           <MobileMenu links={nav.links} label={ui.menu}>
-            <LanguageSwitcher label={ui.languageNav} />
+            <LanguageSwitcher label={ui.languageNav} align="inline" />
           </MobileMenu>
         </div>
       </nav>

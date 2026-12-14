@@ -35,7 +35,7 @@ export function Hero() {
       className="overflow-hidden bg-ink bg-dots text-cream"
     >
       <div className="flex flex-wrap items-stretch">
-        <div className="flex min-w-0 flex-[999_1_600px] flex-col justify-center gap-4 pb-10 pt-5 pl-5 pr-5 [container-type:inline-size] sm:gap-8 sm:py-[clamp(32px,6svh,112px)] sm:pl-[max(32px,calc((100vw-1280px)/2+32px))] sm:pr-12">
+        <div className="flex min-w-0 flex-[999_1_600px] flex-col justify-center gap-4 pb-10 pt-5 pl-5 pr-5 [container-type:inline-size] sm:gap-8 sm:py-[clamp(32px,6svh,112px)] sm:pl-[max(32px,calc((100%-1280px)/2+32px))] sm:pr-12">
           {/* O título encolhe pela altura da tela e pela largura da coluna, para os botões caberem na primeira dobra. */}
           <h1
             id="hero-titulo"
@@ -47,7 +47,8 @@ export function Hero() {
                 key={i}
                 className="flex flex-wrap items-center gap-x-[0.22em] gap-y-[0.1em]"
               >
-                <RichText segments={line} />
+                {/* Folga maior no topo da barra para o acento (o "Â" de PIRÂMIDE) ficar dentro dela. */}
+                <RichText segments={line} barClassName="!pt-[0.16em]" />
               </span>
             ))}
           </h1>
