@@ -76,7 +76,7 @@ export const footer: typeof pt.footer = {
 };
 
 export const cookieBanner: typeof pt.cookieBanner = {
-  text: "Usamos cookies de Google Analytics para medir las visitas al sitio y el resultado de nuestros anuncios. Puedes aceptarlas o rechazarlas.",
+  text: "Usamos cookies de Google Analytics para medir las visitas al sitio y el resultado de nuestros anuncios.",
   accept: "Aceptar",
   decline: "Rechazar",
 };
@@ -85,6 +85,8 @@ export const ui: typeof pt.ui = {
   htmlLang: "es",
   ogLocale: "es_LA",
   skipToContent: "Saltar al contenido",
+  donateShort: "Dona",
+  menu: "Menú",
   mainNav: "Principal",
   languageNav: "Idioma",
   seals: "Sellos y compromisos",

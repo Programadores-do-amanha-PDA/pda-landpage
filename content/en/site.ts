@@ -72,7 +72,7 @@ export const footer: typeof pt.footer = {
 };
 
 export const cookieBanner: typeof pt.cookieBanner = {
-  text: "We use Google Analytics cookies to measure visits to the site and the results of our ads. You can accept or decline.",
+  text: "We use Google Analytics cookies to measure visits to the site and the results of our ads.",
   accept: "Accept",
   decline: "Decline",
 };
@@ -81,6 +81,8 @@ export const ui: typeof pt.ui = {
   htmlLang: "en",
   ogLocale: "en_US",
   skipToContent: "Skip to content",
+  donateShort: "Donate",
+  menu: "Menu",
   mainNav: "Main",
   languageNav: "Language",
   seals: "Seals and commitments",

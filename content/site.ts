@@ -80,7 +80,7 @@ export const footer = {
 
 /** Aviso de cookies do Google Analytics (components/analytics/CookieBanner). */
 export const cookieBanner = {
-  text: "Usamos cookies do Google Analytics para medir as visitas ao site e o resultado dos nossos anúncios. Você pode aceitar ou recusar.",
+  text: "Usamos cookies do Google Analytics para medir as visitas ao site e o resultado dos nossos anúncios.",
   accept: "Aceitar",
   decline: "Recusar",
 };
@@ -91,6 +91,9 @@ export const ui = {
   htmlLang: "pt-BR",
   ogLocale: "pt_BR",
   skipToContent: "Pular para o conteúdo",
+  /** Botão de doar do header compacto (abaixo de 1024 px): curto, para caber em 360 px. */
+  donateShort: "Doe",
+  menu: "Menu",
   mainNav: "Principal",
   languageNav: "Idioma",
   seals: "Selos e compromissos",
