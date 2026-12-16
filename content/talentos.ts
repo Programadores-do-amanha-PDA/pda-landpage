@@ -3,8 +3,9 @@
 //
 // Fonte (dez/2026): formulário "Vitrine de talentos da PdA", com autorização para publicar nome, foto,
 // cidade, estado, área, tecnologias, frase, LinkedIn e GitHub. O e-mail nunca entra neste arquivo (o
-// repositório é público). A disponibilidade para mudar de cidade é publicada por decisão do time (dez/2026),
-// resumida em "sim" ou "a-combinar"; o texto que cada jovem escreveu fica só na planilha.
+// repositório é público). A disponibilidade para mudar de cidade também é publicada: o time colheu a
+// autorização de todos em dez/2026, e o formulário passou a incluí-la (e o ano da turma) na autorização.
+// Ela fica resumida em "sim" ou "a-combinar"; o texto que cada jovem escreveu fica só na planilha.
 // As frases são publicadas como cada jovem escreveu.
 //
 // Os últimos ainda não responderam ao formulário: vêm da planilha "Contrate um Talento - LinkedIn e
