@@ -1,21 +1,82 @@
-import Image from "next/image";
+import { existsSync } from "node:fs";
+import path from "node:path";
 
 import { Container } from "@/components/ui/Container";
 import { useContent } from "@/content";
+import { TALENT_AREAS, TALENTS, talentPhoto } from "@/content/talentos";
 
-const firstName = (name: string) => name.split(" ")[0].toUpperCase();
+import { TalentsBrowser, type TalentCard, type TalentsUi } from "./TalentsBrowser";
 
-const linkClass =
-  "flex min-h-[40px] flex-1 items-center justify-center rounded-lg px-2 font-mono text-[12px] font-bold uppercase tracking-[0.08em] no-underline sm:text-[13px]";
+const fill = (template: string, values: Record<string, string>) =>
+  template.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? "");
 
-/** Contrate: vitrine com foto, nome e links (LinkedIn e GitHub) dos talentos. */
+/** Foto só se o arquivo existir em public/; sem ele, o card mostra o placeholder [FOTO NOME]. */
+const photoIfExists = (id: string) => {
+  const src = talentPhoto(id);
+  return existsSync(path.join(process.cwd(), "public", src)) ? src : undefined;
+};
+
+/**
+ * Contrate: vitrine de talentos. Este componente (servidor) monta os cards no idioma da página;
+ * a busca, os filtros e o "ver mais" ficam no TalentsBrowser (cliente).
+ */
 export function Talents() {
   const content = useContent();
   const { talents } = content.contrate;
   const { ui } = content.site;
+
+  const tech = (name: string) => talents.techLabels[name] ?? name;
+
+  // Quem respondeu ao formulário vem primeiro; os demais (sem área) ficam no fim. Ordem alfabética.
+  const sorted = [...TALENTS].sort(
+    (a, b) => Number(!a.area) - Number(!b.area) || a.name.localeCompare(b.name, "pt-BR"),
+  );
+
+  const cards: TalentCard[] = sorted.map((t) => ({
+    id: t.id,
+    name: t.name,
+    photo: photoIfExists(t.id),
+    photoPlaceholder: ui.photoSpace(t.name),
+    area: t.area,
+    areaLabel: t.area ? talents.areas[t.area] : undefined,
+    location: t.city && t.state ? `${t.city}, ${t.state}` : undefined,
+    state: t.state,
+    techs: (t.techs ?? []).map(tech),
+    // Busca também pelo nome da tecnologia em português (ex.: "HTML e CSS" em qualquer idioma).
+    searchText: [t.name, t.city ?? "", ...(t.techs ?? []), ...(t.techs ?? []).map(tech)].join(" "),
+    bio: t.bio ? (talents.bios[t.id] ?? t.bio) : undefined,
+    turma: t.turma ? fill(talents.turma, { year: t.turma }) : undefined,
+    linkedin: t.linkedin,
+    linkedinLabel: fill(talents.linkedinLabel, { name: t.name }),
+    github: t.github,
+    githubLabel: fill(talents.githubLabel, { name: t.name }),
+  }));
+
+  const areas = TALENT_AREAS.filter((a) => TALENTS.some((t) => t.area === a)).map((a) => ({
+    value: a,
+    label: talents.areas[a],
+  }));
+  const states = Array.from(
+    new Set(TALENTS.map((t) => t.state).filter((s): s is string => Boolean(s))),
+  ).sort();
+
+  const browserUi: TalentsUi = {
+    searchLabel: talents.searchLabel,
+    searchPlaceholder: talents.searchPlaceholder,
+    areaLabel: talents.areaLabel,
+    allAreas: talents.allAreas,
+    stateLabel: talents.stateLabel,
+    allStates: talents.allStates,
+    clear: talents.clear,
+    showMore: talents.showMore,
+    count: talents.count,
+    countOne: talents.countOne,
+    noResults: talents.noResults,
+  };
+
   return (
     <section aria-labelledby="talentos-titulo" className="bg-white text-ink">
-      <Container className="flex flex-col gap-12 py-20 sm:py-28">
+      <Container className="flex flex-col gap-10 py-20 sm:py-28">
         <div className="flex flex-col gap-6">
           <h2
             id="talentos-titulo"
@@ -27,61 +88,7 @@ export function Talents() {
             {talents.lead}
           </p>
         </div>
-        <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 sm:gap-6 lg:gap-8">
-          {talents.people.map((person) => (
-            <li
-              key={person.name}
-              className="flex flex-col overflow-hidden rounded-2xl border-2 border-ink bg-white"
-            >
-              {person.photo ? (
-                <div className="relative aspect-square w-full">
-                  <Image
-                    src={person.photo}
-                    alt={person.name}
-                    fill
-                    sizes="(min-width: 1280px) 400px, (min-width: 640px) 33vw, 50vw"
-                    className="object-cover object-top"
-                  />
-                </div>
-              ) : (
-                <div
-                  role="img"
-                  aria-label={ui.photoSpace(person.name)}
-                  className="flex aspect-square w-full items-center justify-center bg-purple-mid p-3 text-center text-[12px] text-cream sm:text-[13px]"
-                >
-                  [FOTO {firstName(person.name)}]
-                </div>
-              )}
-              <div className="flex flex-1 flex-col gap-4 p-3 sm:p-5">
-                <h3 className="m-0 font-display text-[20px] font-normal uppercase leading-[1.05] sm:text-[24px]">
-                  {person.name}
-                </h3>
-                <div className="mt-auto flex flex-col gap-2 sm:flex-row">
-                  <a
-                    href={person.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={talents.linkedinLabel(person.name)}
-                    className={`${linkClass} bg-ink text-cream hover:bg-purple`}
-                  >
-                    LinkedIn
-                  </a>
-                  {person.github && (
-                    <a
-                      href={person.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={talents.githubLabel(person.name)}
-                      className={`${linkClass} border-2 border-ink text-ink hover:bg-cream`}
-                    >
-                      GitHub
-                    </a>
-                  )}
-                </div>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <TalentsBrowser cards={cards} areas={areas} states={states} ui={browserUi} />
       </Container>
     </section>
   );

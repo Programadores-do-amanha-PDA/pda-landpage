@@ -3,6 +3,7 @@
 // O apoio de empresas (patrocínio) vai para uma página própria no futuro.
 import type { LinkItem, RichLine } from "./types";
 import { FORMS } from "./links";
+import type { TalentArea } from "./talentos";
 
 export const meta = {
   title: "Contrate um talento | Programadores do Amanhã",
@@ -60,83 +61,37 @@ export const hire = {
   cta: { label: "Abrir uma vaga", href: FORMS.empresas } as LinkItem,
 };
 
-/** Talento da vitrine. Nome e links não são traduzidos. */
-export type Talent = {
-  name: string;
-  linkedin: string;
-  /** Sem GitHub na Base Alumni: o card mostra só o LinkedIn. */
-  github?: string;
-  /**
-   * Foto em public/assets/talentos (ex.: "/assets/talentos/eduarda-silva-santos.jpg").
-   * Sem foto, o card mostra o placeholder [FOTO NOME].
-   */
-  photo?: string;
-};
-
-// Vitrine de talentos (dez/2026). Fonte: planilha "Contrate um Talento - LinkedIn e GitHub".
-// Os 12 autorizaram aparecer no site (dez/2026). Fotos provisórias: avatares do GitHub, até o time
-// enviar as definitivas. Eduardo Lopes dos Santos, Maria Júlia Batista da Costa e Rhuan Pablo Monteiro
-// da Silva ficaram de fora por falta de foto (decisão do time, dez/2026); entram quando a foto chegar.
-// Ordem alfabética pelo nome.
+// Vitrine de talentos (dez/2026). Os dados de cada jovem estão em content/talentos.ts.
+// Textos com {chave} são preenchidos pelo componente (components/contrate/TalentsBrowser.tsx).
 export const talents = {
   title: "Conheça nossos talentos",
-  lead: "Jovens que formamos e que estão prontos para a próxima vaga. Veja o LinkedIn e o GitHub de cada um.",
-  linkedinLabel: (name: string) => `LinkedIn de ${name} (abre em nova aba)`,
-  githubLabel: (name: string) => `GitHub de ${name} (abre em nova aba)`,
-  people: [
-    {
-      name: "Eduarda Silva Santos",
-      linkedin: "https://www.linkedin.com/in/itseduarda/",
-      github: "https://github.com/etuarda",
-      photo: "/assets/talentos/eduarda-silva-santos.jpg",
-    },
-    {
-      name: "Fabyola da Silva Campos",
-      linkedin: "https://www.linkedin.com/in/fabyola-campos/",
-      github: "https://github.com/fabyolafc",
-      photo: "/assets/talentos/fabyola-da-silva-campos.jpg",
-    },
-    {
-      name: "Grazielle Nascimento Ferreira",
-      linkedin: "https://www.linkedin.com/in/grazielle-nascimento-software-developer/",
-      github: "https://github.com/GrazielleNascimento",
-      photo: "/assets/talentos/grazielle-nascimento-ferreira.jpg",
-    },
-    {
-      name: "Jorge Assunção Neto",
-      linkedin: "https://www.linkedin.com/in/jorge-assunção-neto-575252366/",
-      github: "https://github.com/jorgenet0h",
-      photo: "/assets/talentos/jorge-assuncao-neto.jpg",
-    },
-    {
-      name: "Luiza Pureza dos Santos",
-      linkedin: "https://www.linkedin.com/in/luiza-pureza/",
-      github: "https://github.com/luizapureza",
-      photo: "/assets/talentos/luiza-pureza-dos-santos.jpg",
-    },
-    {
-      name: "Marta Rebeca de Carvalho Nerys",
-      linkedin: "https://www.linkedin.com/in/martarebecanerys/",
-      github: "https://github.com/MartaRebeca1503",
-      photo: "/assets/talentos/marta-rebeca-de-carvalho-nerys.jpg",
-    },
-    {
-      name: "Odilon de Campos",
-      linkedin: "https://www.linkedin.com/in/odilon-dev/",
-      github: "https://github.com/odilonskt",
-      photo: "/assets/talentos/odilon-de-campos.jpg",
-    },
-    {
-      name: "Sebastião Cosme Agostinho",
-      linkedin: "https://www.linkedin.com/in/sebastião-cosme/",
-      github: "https://github.com/scosme20",
-      photo: "/assets/talentos/sebastiao-cosme-agostinho.jpg",
-    },
-    {
-      name: "Stella Gonçalves Mendonça",
-      linkedin: "https://www.linkedin.com/in/stella-goncalves-mendonca/",
-      github: "https://github.com/stellag2003",
-      photo: "/assets/talentos/stella-goncalves-mendonca.jpg",
-    },
-  ] as Talent[],
+  lead: "Jovens que formamos e que estão prontos para a próxima vaga. Busque por nome ou tecnologia e filtre por área e estado.",
+  searchLabel: "Buscar por nome ou tecnologia",
+  searchPlaceholder: "Ex.: React, Python, Ana",
+  areaLabel: "Área",
+  allAreas: "Todas",
+  stateLabel: "Estado",
+  allStates: "Todos os estados",
+  clear: "Limpar filtros",
+  showMore: "Ver mais talentos",
+  /** {shown} e {total}. */
+  count: "Mostrando {shown} de {total} talentos",
+  countOne: "1 talento encontrado",
+  noResults: "Nenhum talento encontrado com esses filtros.",
+  /** {year}. */
+  turma: "Turma {year}",
+  /** {name}. */
+  linkedinLabel: "LinkedIn de {name} (abre em nova aba)",
+  /** {name}. */
+  githubLabel: "GitHub de {name} (abre em nova aba)",
+  areas: {
+    "front-end": "Front-end",
+    "back-end": "Back-end",
+    "full-stack": "Full stack",
+    "dados-ia": "Dados e IA",
+  } as Record<TalentArea, string>,
+  /** Nome exibido das tecnologias escritas em português (as demais não mudam). */
+  techLabels: {} as Record<string, string>,
+  /** Frase de cada jovem por id. Em português vem de content/talentos.ts. */
+  bios: {} as Record<string, string>,
 };
