@@ -2,11 +2,12 @@
 // a frase (bio) em português fica aqui e as traduções ficam em content/*/contrate.ts (talents.bios).
 //
 // Fonte (dez/2026): formulário "Vitrine de talentos da PdA", com autorização para publicar nome, foto,
-// cidade, estado, área, tecnologias, frase, LinkedIn e GitHub. E-mail e disponibilidade para mudar de
-// cidade não foram autorizados para publicação: nunca entram neste arquivo (o repositório é público).
+// cidade, estado, área, tecnologias, frase, LinkedIn e GitHub. O e-mail nunca entra neste arquivo (o
+// repositório é público). A disponibilidade para mudar de cidade é publicada por decisão do time (dez/2026),
+// resumida em "sim" ou "a-combinar"; o texto que cada jovem escreveu fica só na planilha.
 // As frases são publicadas como cada jovem escreveu.
 //
-// Os 7 últimos ainda não responderam ao formulário: vêm da planilha "Contrate um Talento - LinkedIn e
+// Os últimos ainda não responderam ao formulário: vêm da planilha "Contrate um Talento - LinkedIn e
 // GitHub" (autorização só de nome, foto e links) e usam o avatar do GitHub como foto. Ficam no fim da
 // lista e fora dos filtros até responderem (decisão do time, dez/2026).
 //
@@ -33,6 +34,11 @@ export type Talent = {
   turma?: string;
   /** "buscando": busca vaga agora; "aberto": já trabalha, mas topa ouvir propostas. Ainda não exibido. */
   status?: "buscando" | "aberto";
+  /**
+   * Topa mudar de cidade ou estado por uma vaga híbrida ou presencial. "sim": respondeu sim;
+   * "a-combinar": respondeu com condição (proposta, custos, data, destino). Sem o campo: não ou em branco.
+   */
+  relocation?: "sim" | "a-combinar";
 };
 
 const photo = (id: string) => `/assets/talentos/${id}.jpg`;
@@ -76,6 +82,7 @@ export const TALENTS: Talent[] = [
     techs: ["HTML e CSS", "JavaScript", "React", "Node.js", "Python"],
     bio: "Sou estudante de ADS e gosto de transformar desafios em soluções por meio da programação, automação e inteligência artificial.",
     turma: "2026",
+    relocation: "sim",
     status: "buscando",
   },
   {
@@ -102,6 +109,7 @@ export const TALENTS: Talent[] = [
     techs: ["HTML e CSS", "JavaScript", "React", "Node.js", "IA generativa"],
     bio: "Unindo base financeira, design e IA para criar interfaces web intuitivas. Busco minha primeira oportunidade para evoluir e gerar valor.",
     turma: "2024",
+    relocation: "sim",
     status: "buscando",
   },
   {
@@ -115,6 +123,7 @@ export const TALENTS: Talent[] = [
     techs: ["TypeScript", "React", "Next.js", "Node.js", "IA generativa"],
     bio: "Gosto de entender problemas e criar soluções úteis. Valorizo a colaboração, a qualidade do código e a responsabilidade em cada entrega.",
     turma: "2023",
+    relocation: "sim",
     status: "buscando",
   },
   {
@@ -128,6 +137,7 @@ export const TALENTS: Talent[] = [
     techs: ["HTML e CSS", "JavaScript", "SQL", "Git", "IA generativa"],
     bio: "Construo e destravo produtos reais unindo negócio, código full-stack, dados e automações. Aberto a oportunidades remotas ou híbridas.",
     turma: "2026",
+    relocation: "sim",
     status: "buscando",
   },
   {
@@ -141,6 +151,7 @@ export const TALENTS: Talent[] = [
     techs: ["HTML e CSS", "Node.js", "Python", "SQL", "IA generativa"],
     bio: "Full stack curioso que aprende fazendo e gosta de unir código e IA para resolver problemas reais. Busco minha primeira oportunidade.",
     turma: "2025",
+    relocation: "sim",
     status: "buscando",
   },
   {
@@ -154,6 +165,7 @@ export const TALENTS: Talent[] = [
     techs: ["HTML e CSS", "JavaScript", "Angular", "SQL", "Git"],
     bio: "Gosto de ouvir pessoas e transformar problemas reais em soluções simples com tecnologia. Busco minha primeira vaga como dev júnior.",
     turma: "2026",
+    relocation: "a-combinar",
     status: "buscando",
   },
   {
@@ -167,6 +179,7 @@ export const TALENTS: Talent[] = [
     techs: ["React", "Node.js", "Python", "Testes automatizados", "IA generativa"],
     bio: "Gosto de incentivar mulheres nas áreas de ciências exatas, buscando por uma sociedade mais justa.",
     turma: "2024",
+    relocation: "a-combinar",
     status: "buscando",
   },
   {
@@ -180,6 +193,7 @@ export const TALENTS: Talent[] = [
     techs: ["HTML e CSS", "JavaScript", "Python", "Java", "Git"],
     bio: "Gosto de transformar tarefas repetitivas em soluções automatizadas que simplificam processos e facilitam o dia a dia das pessoas.",
     turma: "2026",
+    relocation: "sim",
     status: "buscando",
   },
   {
@@ -193,6 +207,7 @@ export const TALENTS: Talent[] = [
     techs: ["HTML e CSS", "JavaScript", "Python", "Java", "Excel"],
     bio: "Gosto de inovar e aumentar a produtividade através de automações inteligentes. Busco primeira vaga como dev back-end.",
     turma: "2025",
+    relocation: "sim",
     status: "buscando",
   },
   {
@@ -206,6 +221,7 @@ export const TALENTS: Talent[] = [
     techs: ["JavaScript", "React", "Node.js", "Python", "SQL"],
     bio: "Para mim, dados é a única linguagem universal. Vemos dados a todo instante até mesmo sem perceber. Por isso optei por Dados e IA para vaga.",
     turma: "2026",
+    relocation: "a-combinar",
     status: "buscando",
   },
   {
@@ -219,6 +235,7 @@ export const TALENTS: Talent[] = [
     techs: ["HTML e CSS", "JavaScript", "Python", "SQL", "Power BI"],
     bio: "Sou estudante de Engenharia de Software e gosto de transformar ideias em soluções digitais. Busco crescer como desenvolvedor Front-End.",
     turma: "2026",
+    relocation: "sim",
     status: "buscando",
   },
   {
@@ -231,6 +248,7 @@ export const TALENTS: Talent[] = [
     techs: ["JavaScript", "Node.js", "Python", "Excel", "IA generativa"],
     bio: "Sou movido pela curiosidade, gosto de solucionar problemas e quero usar a tecnologia para facilitar a vida das pessoas.",
     turma: "2026",
+    relocation: "a-combinar",
     status: "buscando",
   },
   {
@@ -257,6 +275,7 @@ export const TALENTS: Talent[] = [
     techs: ["JavaScript", "TypeScript", "React", "Vue", "Node.js"],
     bio: "Suporte me ensinou que todo bug tem um humano por trás. Por isso programo pensando em quem usa, não só em quem lê o código.",
     turma: "2026",
+    relocation: "sim",
     status: "buscando",
   },
   {
@@ -270,6 +289,7 @@ export const TALENTS: Talent[] = [
     techs: ["JavaScript", "Power BI", "Excel", "AWS", "IA generativa"],
     bio: "Gosto de gerar impacto real onde eu passo, estou em busca da minha primeira vaga como desenvolvedora.",
     turma: "2026",
+    relocation: "sim",
     status: "buscando",
   },
   {
@@ -283,6 +303,7 @@ export const TALENTS: Talent[] = [
     techs: ["TypeScript", "React", "SQL", "Git", "IA generativa"],
     bio: "Gosto de resolver problemas, aprender novas tecnologias e desenvolver soluções que façam a diferença e facilitem a vida das pessoas.",
     turma: "2025",
+    relocation: "sim",
     status: "buscando",
   },
   {
@@ -297,16 +318,70 @@ export const TALENTS: Talent[] = [
     techs: ["HTML e CSS", "JavaScript", "TypeScript", "Excel", "IA generativa"],
     bio: "Gosto de explorar como a tecnologia resolve problemas reais. Minha trajetória me mostrou que criar soluções vai além de programar.",
     turma: "2026",
+    relocation: "sim",
     status: "buscando",
   },
 
-  // Ainda não responderam ao formulário (só nome, foto do GitHub e links).
+  {
+    id: "beatriz-dos-santos-magalhaes",
+    name: "Beatriz dos Santos Magalhães",
+    linkedin: "https://www.linkedin.com/in/beatrizsantos009/",
+    github: "https://github.com/l1Beatriz",
+    area: "full-stack",
+    city: "Salvador",
+    state: "BA",
+    techs: ["React", ".NET", "SQL", "Git", "Docker"],
+    bio: "Da Seleção Brasileira ao código. Aprendo rápido, me adapto e resolvo problemas reais, do front ao back, em equipe.",
+    turma: "2023",
+    relocation: "sim",
+    status: "buscando",
+  },
   {
     id: "eduarda-silva-santos",
     name: "Eduarda Silva Santos",
     linkedin: "https://www.linkedin.com/in/itseduarda/",
-    github: "https://github.com/etuarda",
+    github: "https://github.com/Etuarda",
+    area: "full-stack",
+    city: "Campina Grande",
+    state: "PB",
+    techs: ["React", "Node.js", "Python", "AWS", "IA generativa"],
+    bio: "Sou desenvolvedora full stack, apaixonada por backend, dados e IA. Busco criar soluções escaláveis que resolvam problemas reais.",
+    turma: "2025",
+    relocation: "sim",
+    status: "buscando",
   },
+  {
+    // Escreveu a área como "QA, Pentest, desenvolvimento em geral (Full stack, Back-end, Front-end,
+    // Mobile)"; a frase fala em full stack.
+    id: "odilon-de-campos",
+    name: "Odilon de Campos",
+    linkedin: "https://www.linkedin.com/in/odilon-dev/",
+    github: "https://github.com/odilonskt",
+    area: "full-stack",
+    city: "Sete Lagoas",
+    state: "MG",
+    techs: ["Next.js", "Node.js", "Docker", "Testes automatizados", "IA generativa"],
+    bio: "Gosto muito de apreender e colocar meus conhecimento em praticas, Busco minha primeira vaga como dev Full-stack, QA e pentest.",
+    turma: "2024",
+    relocation: "a-combinar",
+    status: "buscando",
+  },
+  {
+    id: "samuel-douglas-m-martins",
+    name: "Samuel Douglas M. Martins",
+    linkedin: "https://www.linkedin.com/in/samuel-martins-dev/",
+    github: "https://github.com/Samue1-Martins",
+    area: "full-stack",
+    city: "Belo Horizonte",
+    state: "MG",
+    techs: ["HTML e CSS", "JavaScript", "React", "Node.js"],
+    bio: "Sempre me faço a pergunta: como essa solução, unindo tecnologia, pode gerar impacto na vida das pessoas?",
+    turma: "2024",
+    relocation: "sim",
+    status: "buscando",
+  },
+
+  // Ainda não responderam ao formulário (só nome, foto do GitHub e links).
   {
     id: "fabyola-da-silva-campos",
     name: "Fabyola da Silva Campos",
@@ -330,12 +405,6 @@ export const TALENTS: Talent[] = [
     name: "Marta Rebeca de Carvalho Nerys",
     linkedin: "https://www.linkedin.com/in/martarebecanerys/",
     github: "https://github.com/MartaRebeca1503",
-  },
-  {
-    id: "odilon-de-campos",
-    name: "Odilon de Campos",
-    linkedin: "https://www.linkedin.com/in/odilon-dev/",
-    github: "https://github.com/odilonskt",
   },
   {
     id: "sebastiao-cosme-agostinho",
