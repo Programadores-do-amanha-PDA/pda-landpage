@@ -41,6 +41,8 @@ export function Talents() {
     areaLabel: t.area ? talents.areas[t.area] : undefined,
     location: t.city && t.state ? `${t.city}, ${t.state}` : undefined,
     state: t.state,
+    relocates: Boolean(t.relocation),
+    relocationLabel: t.relocation ? talents.relocation[t.relocation] : undefined,
     techs: (t.techs ?? []).map(tech),
     // Busca também pelo nome da tecnologia em português (ex.: "HTML e CSS" em qualquer idioma).
     searchText: [t.name, t.city ?? "", ...(t.techs ?? []), ...(t.techs ?? []).map(tech)].join(" "),
@@ -72,6 +74,7 @@ export function Talents() {
     count: talents.count,
     countOne: talents.countOne,
     noResults: talents.noResults,
+    relocationFilter: talents.relocationFilter,
   };
 
   return (
