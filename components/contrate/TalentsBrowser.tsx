@@ -12,6 +12,9 @@ export type TalentCard = {
   areaLabel?: string;
   location?: string;
   state?: string;
+  /** Topa mudar de cidade ("sim" ou "a combinar"). */
+  relocates: boolean;
+  relocationLabel?: string;
   techs: string[];
   searchText: string;
   bio?: string;
@@ -35,6 +38,7 @@ export type TalentsUi = {
   count: string;
   countOne: string;
   noResults: string;
+  relocationFilter: string;
 };
 
 type Props = {
@@ -63,6 +67,7 @@ export function TalentsBrowser({ cards, areas, states, ui }: Props) {
   const [query, setQuery] = useState("");
   const [area, setArea] = useState("");
   const [state, setState] = useState("");
+  const [relocates, setRelocates] = useState(false);
   const [limit, setLimit] = useState(PAGE);
 
   const filtered = useMemo(() => {
@@ -70,13 +75,14 @@ export function TalentsBrowser({ cards, areas, states, ui }: Props) {
     return cards.filter((card) => {
       if (area && card.area !== area) return false;
       if (state && card.state !== state) return false;
+      if (relocates && !card.relocates) return false;
       const text = normalize(card.searchText);
       return terms.every((term) => text.includes(term));
     });
-  }, [cards, query, area, state]);
+  }, [cards, query, area, state, relocates]);
 
   const visible = filtered.slice(0, limit);
-  const hasFilters = Boolean(query || area || state);
+  const hasFilters = Boolean(query || area || state || relocates);
 
   // Toda mudança de filtro volta para a primeira página.
   const update = (fn: () => void) => {
@@ -133,6 +139,18 @@ export function TalentsBrowser({ cards, areas, states, ui }: Props) {
               </button>
             );
           })}
+          <button
+            type="button"
+            aria-pressed={relocates}
+            onClick={() => update(() => setRelocates((v) => !v))}
+            className={`${chip} sm:ml-3 ${
+              relocates
+                ? "border-ink bg-yellow text-ink"
+                : "border-purple/40 bg-white text-purple hover:border-purple"
+            }`}
+          >
+            {ui.relocationFilter}
+          </button>
           {hasFilters && (
             <button
               type="button"
@@ -141,6 +159,7 @@ export function TalentsBrowser({ cards, areas, states, ui }: Props) {
                   setQuery("");
                   setArea("");
                   setState("");
+                  setRelocates(false);
                 })
               }
               className="min-h-[40px] px-2 font-mono text-[13px] font-bold uppercase tracking-[0.08em] text-purple underline underline-offset-4"
@@ -196,6 +215,11 @@ export function TalentsBrowser({ cards, areas, states, ui }: Props) {
                     <p className="m-0 text-[14px] font-bold text-purple">{card.areaLabel}</p>
                   )}
                   {card.location && <p className="m-0 text-[14px]">{card.location}</p>}
+                  {card.relocationLabel && (
+                    <p className="m-0 mt-1 self-start rounded-md bg-cream px-2 py-0.5 text-[13px] font-bold">
+                      {card.relocationLabel}
+                    </p>
+                  )}
                 </div>
               </div>
               {card.bio && <p className="m-0 text-[15px] leading-[1.55]">{card.bio}</p>}

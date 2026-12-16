@@ -78,6 +78,13 @@ export const talents = {
   count: "Mostrando {shown} de {total} talentos",
   countOne: "1 talento encontrado",
   noResults: "Nenhum talento encontrado com esses filtros.",
+  /** Filtro de quem topa mudar de cidade (inclui "a combinar"). */
+  relocationFilter: "Topa mudar de cidade",
+  /** Selo no card, conforme content/talentos.ts (relocation). */
+  relocation: {
+    sim: "Topa mudar de cidade",
+    "a-combinar": "Topa mudar de cidade, a combinar",
+  } as Record<"sim" | "a-combinar", string>,
   /** {year}. */
   turma: "Turma {year}",
   /** {name}. */
