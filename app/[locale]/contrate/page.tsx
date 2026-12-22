@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
 
 import { PageViewComponent } from "@/common/components";
 import { Hero } from "@/components/contrate/Hero";
@@ -22,7 +23,14 @@ export function generateMetadata({
   });
 }
 
-export default function ContratePage() {
+export default function ContratePage({
+  params,
+}: {
+  params: { locale: string };
+}) {
+  // Sem isto a página é montada a cada visita, em vez de sair pronta do cache.
+  setRequestLocale(params.locale);
+
   return (
     <NewSiteShell>
       <Hero />

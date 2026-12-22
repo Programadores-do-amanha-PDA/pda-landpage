@@ -46,6 +46,7 @@ Em `/doe`, as decisões do time (nov/2026) também vencem o `textos-site.md`. O 
 - Em `/doe` fora do português, um aviso (`international` em `content/*/doe.ts`) explica que o pop-up da Doare cobra em reais e indica o e-mail de contato para doações do exterior.
 - A página antiga `/who-we-are` segue só em `pt` e `en`; em `es` e `fr` redireciona para `en`.
 - A página antiga `/hire-a-talent` saiu do ar (dez/2026), substituída pela vitrine de talentos de `/contrate`. Os endereços antigos (`/hire-a-talent` e `/contrate-um-talento`, em todos os idiomas) redirecionam para `/contrate` (308, em `redirects()` do `next.config.mjs`). A API `app/api/student` e o banco MongoDB que ela usava continuam no código.
+- As páginas são geradas no build e saem prontas do cache da Vercel (dez/2026). Toda página nova em `app/[locale]` precisa chamar `setRequestLocale(params.locale)` no início do componente; sem isso ela volta a ser montada a cada visita. No `next build`, ela deve aparecer com `●`, não com `ƒ`.
 - Conteúdo estático em arquivos (`content/*.ts` ou MDX). Nada de CMS por enquanto.
 - Componentes novos em `components/`, conteúdo em `content/`, links em `content/links.ts`.
 - **Não mexer** em `app/[locale]/who-we-are`, `app/api/*` e nos módulos que elas usam (`modules/who-we-are`, banco MongoDB). O futuro delas ainda vai ser decidido; só garanta que continuem funcionando.
