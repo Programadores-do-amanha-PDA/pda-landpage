@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
 
 import { PageViewComponent } from "@/common/components";
 import { ClosingCta } from "@/components/home/ClosingCta";
@@ -28,7 +29,14 @@ export function generateMetadata({
   });
 }
 
-export default function HomePage() {
+export default function HomePage({
+  params,
+}: {
+  params: { locale: string };
+}) {
+  // Sem isto a página é montada a cada visita, em vez de sair pronta do cache.
+  setRequestLocale(params.locale);
+
   return (
     <NewSiteShell>
       <Hero />

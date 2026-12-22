@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
+import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
@@ -10,7 +10,12 @@ import { dela_gothic, ibm_plex_sans } from "../fonts";
 import AppProviders from "@/common/context";
 import { SITE_URL } from "@/content/links";
 import { getContent } from "@/content";
-import { isLocale } from "@/i18n/routing";
+import { isLocale, routing } from "@/i18n/routing";
+
+// Gera as páginas de cada idioma no build, para a Vercel entregá-las prontas do cache.
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
 
 // Textos neutros: sem referência a raça ou etnia (CLAUDE.md, "Regras de conteúdo").
 export function generateMetadata({
@@ -58,6 +63,8 @@ export default async function LocaleLayout({
   if (!isLocale(params.locale)) {
     notFound();
   }
+
+  setRequestLocale(params.locale);
 
   const messages = await getMessages();
 

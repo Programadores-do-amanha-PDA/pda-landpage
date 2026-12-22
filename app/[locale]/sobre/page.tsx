@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
 
 import { PageViewComponent } from "@/common/components";
 import { NewSiteShell } from "@/components/layout/NewSiteShell";
@@ -25,7 +26,14 @@ export function generateMetadata({
   });
 }
 
-export default function SobrePage() {
+export default function SobrePage({
+  params,
+}: {
+  params: { locale: string };
+}) {
+  // Sem isto a página é montada a cada visita, em vez de sair pronta do cache.
+  setRequestLocale(params.locale);
+
   return (
     <NewSiteShell>
       <Hero />
