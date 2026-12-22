@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
 
 import { PageViewComponent } from "@/common/components";
 import { CurveSection } from "@/components/impacto/CurveSection";
@@ -26,7 +27,14 @@ export function generateMetadata({
   });
 }
 
-export default function ImpactoPage() {
+export default function ImpactoPage({
+  params,
+}: {
+  params: { locale: string };
+}) {
+  // Sem isto a página é montada a cada visita, em vez de sair pronta do cache.
+  setRequestLocale(params.locale);
+
   return (
     <NewSiteShell>
       <Opening />

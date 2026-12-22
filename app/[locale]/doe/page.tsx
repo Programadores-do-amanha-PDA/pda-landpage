@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
 
 import { PageViewComponent } from "@/common/components";
 import { Destination } from "@/components/doe/Destination";
@@ -24,7 +25,14 @@ export function generateMetadata({
   });
 }
 
-export default function DoePage() {
+export default function DoePage({
+  params,
+}: {
+  params: { locale: string };
+}) {
+  // Sem isto a página é montada a cada visita, em vez de sair pronta do cache.
+  setRequestLocale(params.locale);
+
   return (
     <NewSiteShell>
       <Hero />
